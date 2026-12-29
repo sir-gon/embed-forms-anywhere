@@ -39,6 +39,31 @@ composer install
 composer lint
 ```
 
+## Integración con WordPress (`git subtree`)
+
+Este repositorio mantiene herramientas de desarrollo, lint y pipelines en la raíz, mientras que el código listo para WordPress vive en `embed-forms-anywhere/`. Como WordPress exige el plugin en el primer nivel de `wp-content/plugins/`, la integración con el blog se hace mediante una rama distribuible (`plugin-dist`) generada con `git subtree split`.
+
+### Remotos y rama de distribución
+- **Remoto por defecto para el flujo:** `github` (`git@github.com:sir-gon/embed-forms-anywhere.git`). El repositorio también puede tener `gitlab` configurado.
+- **Rama `plugin-dist`:** contiene únicamente el historial/archivos de `embed-forms-anywhere/` en la raíz (sin `--squash` para conservar trazabilidad bidireccional).
+
+### Comandos (`Makefile`)
+```makefile
+PLUGIN_SRC := embed-forms-anywhere
+DIST_BRANCH := plugin-dist
+REMOTE ?= github
+
+.PHONY: dist-push dist-pull
+
+dist-push:
+	git subtree split --prefix=$(PLUGIN_SRC) -b$(DIST_BRANCH)
+	git push $(REMOTE)$(DIST_BRANCH)
+
+dist-pull:
+	git fetch $(REMOTE)
+	git subtree merge --prefix=$(PLUGIN_SRC) $(REMOTE)/$(DIST_BRANCH)
+```
+
 ## Pendiente
 
 - [ ] Probar con correo real, antispam (Akismet, reCAPTCHA) y un sitio con Jetpack conectado
