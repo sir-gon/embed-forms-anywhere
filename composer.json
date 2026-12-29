@@ -1,0 +1,17 @@
+{
+	"name": "goncl/embed-forms-for-contact-form-7",
+	"description": "Embed Contact Form 7 forms on external websites.",
+	"type": "wordpress-plugin",
+	"license": "GPL-2.0-or-later",
+	"require-dev": {
+		"wp-coding-standards/wpcs": "^3.0"
+	},
+	"config": {
+		"allow-plugins": {
+			"dealerdirect/phpcodesniffer-composer-installer": true
+		}
+	},
+	"scripts": {
+		"lint": "phpcs"
+	}
+}

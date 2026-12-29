@@ -1,0 +1,15 @@
+stages:
+  - lint
+
+php-syntax:
+  stage: lint
+  image: php:8.3-cli-alpine
+  script:
+    - find . -name '*.php' -not -path './vendor/*' -print0 | xargs -0 -n1 php -l
+
+coding-standards:
+  stage: lint
+  image: composer:2
+  script:
+    - composer install --no-interaction --no-progress
+    - composer lint
