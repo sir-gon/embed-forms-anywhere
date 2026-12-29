@@ -45,7 +45,8 @@ add_action(
  */
 function efcf7_snippet( $form_id, $form ) {
 	// Text for the user to copy into another site; it is never output as a script here.
-	return sprintf( // phpcs:ignore WordPress.WP.EnqueuedResources.NonEnqueuedScript
+	return sprintf(
+		// phpcs:ignore WordPress.WP.EnqueuedResources.NonEnqueuedScript
 		'<script src="%s" data-site="%s" data-form="%d" data-height="%d" data-auto="%d" data-title="%s" async></script>',
 		esc_url( plugins_url( 'assets/js/embed.js', EFCF7_FILE ) ),
 		esc_url( home_url( '/' ) ),
