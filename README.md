@@ -19,10 +19,19 @@ Probado en local con WordPress 7.2, Contact Form 7 6.2.7 y Jetpack 16.5.3 (modo 
 
 ## Agregar un proveedor
 
-Implementar `EMFA_Provider` (`includes/providers/`) y registrarlo con el filtro `emfa_providers`.
+Implementar `EMFA_Provider` (`embed-forms-anywhere/includes/providers/`) y registrarlo con el filtro `emfa_providers`.
 El formulario debe guardarse como entrada de WordPress y poder renderizarse por su ID.
 
+## Distribución
+
+El plugin está completo en `embed-forms-anywhere/`: todo lo que hay dentro se distribuye.
+
+- Local: `make zip` genera `dist/embed-forms-anywhere.zip`.
+- GitLab: descargar los artefactos del job `package`.
+
 ## Desarrollo
+
+En una instalación propia, enlazar `embed-forms-anywhere/` en `wp-content/plugins/`.
 
 ```bash
 npx @wordpress/env start

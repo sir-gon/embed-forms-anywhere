@@ -1,5 +1,6 @@
 stages:
   - lint
+  - package
 
 php-syntax:
   stage: lint
@@ -13,3 +14,14 @@ coding-standards:
   script:
     - composer install --no-interaction --no-progress
     - composer lint
+
+# The downloaded artifacts archive is the installable plugin ZIP.
+package:
+  stage: package
+  image: alpine:3
+  script:
+    - test -f embed-forms-anywhere/embed-forms-anywhere.php
+  artifacts:
+    name: embed-forms-anywhere
+    paths:
+      - embed-forms-anywhere/
