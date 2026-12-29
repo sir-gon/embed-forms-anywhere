@@ -33,7 +33,6 @@ composer lint
 ## Pendiente
 
 - [ ] Probar con correo real, antispam (Akismet, reCAPTCHA) y un sitio con Jetpack conectado
-- [ ] Archivo `LICENSE` con el texto de la GPL v2
 - [ ] Pruebas con PHPUnit
 - [ ] Plugin Check en CI
 - [ ] Opciones de estilo (estilos del tema, CSS adicional)
