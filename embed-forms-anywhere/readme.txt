@@ -1,5 +1,5 @@
 === Embed Forms Anywhere ===
-Contributors: 
+Contributors: sir_gon
 Tags: embed, iframe, contact form, forms
 Requires at least: 6.8
 Tested up to: 7.2
@@ -27,3 +27,16 @@ This plugin is not affiliated with or endorsed by the authors of those plugins.
 1. Activate a supported form plugin.
 2. Activate this plugin.
 3. Go to Settings > Embed Forms, enable a form and copy its code.
+
+== Screenshots ==
+
+1. Settings screen with allowed domains and form options. Embed code generated for an enabled form.
+3. Embedded form displayed on an external website.
+
+== Changelog ==
+
+= 0.2.0 =
+* Initial release.
+* Supports Contact Form 7 (6.2.4 or later) and Jetpack Forms.
+* Global and per-form allowed domains.
+* Automatic iframe height.
