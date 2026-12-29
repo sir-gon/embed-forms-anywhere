@@ -2,9 +2,9 @@
 /**
  * Removes plugin data on uninstall.
  *
- * @package EFCF7
+ * @package EmbedFormsAnywhere
  */
 
 defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
 
-delete_option( 'efcf7_settings' );
+delete_option( 'emfa_settings' );

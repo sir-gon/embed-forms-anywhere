@@ -1,6 +1,6 @@
 {
-	"name": "goncl/embed-forms-for-contact-form-7",
-	"description": "Embed Contact Form 7 forms on external websites.",
+	"name": "goncl/embed-forms-anywhere",
+	"description": "Embed the forms of your WordPress site on external websites.",
 	"type": "wordpress-plugin",
 	"license": "GPL-2.0-or-later",
 	"require-dev": {
