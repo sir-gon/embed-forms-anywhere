@@ -3,6 +3,7 @@ ZIP := dist/$(PLUGIN).zip
 
 PLUGIN_SRC := embed-forms-anywhere
 DIST_BRANCH := plugin-dist
+REMOTE ?= github
 
 .PHONY: zip lint clean dist-push dist-pull
 
@@ -16,12 +17,12 @@ lint:
 clean:
 	rm -rf dist
 
-## Actualiza la rama plugin-dist con el contenido de la subcarpeta y la sube a GitHub
+## Actualiza la rama plugin-dist con el contenido de la subcarpeta y la sube al remoto
 dist-push:
 	git subtree split --prefix=$(PLUGIN_SRC) -b $(DIST_BRANCH)
-	git push origin $(DIST_BRANCH)
+	git push $(REMOTE) $(DIST_BRANCH)
 
 ## Trae cambios hechos desde el blog (en plugin-dist) hacia tu subcarpeta de desarrollo
 dist-pull:
-	git fetch origin
-	git subtree merge --prefix=$(PLUGIN_SRC) origin/$(DIST_BRANCH)
+	git fetch $(REMOTE)
+	git subtree merge --prefix=$(PLUGIN_SRC) $(REMOTE)/$(DIST_BRANCH)
