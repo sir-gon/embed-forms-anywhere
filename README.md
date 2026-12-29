@@ -1,37 +1,39 @@
 # Embed Forms Anywhere
 
-Plugin de WordPress para mostrar los formularios de tu sitio en sitios externos.
+_Also available in [Spanish](README.es.md)._
 
-Proveedores soportados:
+A WordPress plugin to display your site's forms on external websites.
 
-| Proveedor | Requisito |
+Supported providers:
+
+| Provider | Requirement |
 |---|---|
-| Contact Form 7 | 6.2.4 o superior |
-| Jetpack Forms | Formularios guardados (no los escritos dentro de una página) |
+| Contact Form 7 | 6.2.4 or later |
+| Jetpack Forms | Saved forms (not forms written inline in a page) |
 
-Probado en local con WordPress 7.2, Contact Form 7 6.2.7 y Jetpack 16.5.3 (modo sin conexión): envío desde otro origen y bloqueo de dominios no autorizados.
+Tested locally with WordPress 7.2, Contact Form 7 6.2.7, and Jetpack 16.5.3 (offline mode): submission from another origin and blocking of unauthorized domains.
 
-## Uso
+## Usage
 
-1. Activar el plugin de formularios y este plugin.
-2. En **Ajustes > Embed Forms**, indicar los dominios autorizados y habilitar el formulario.
-3. Guardar y copiar el código en la otra página.
+1. Activate the forms plugin and this plugin.
+2. In **Settings > Embed Forms**, enter the allowed domains and enable the form.
+3. Save and copy the code into the other page.
 
-## Agregar un proveedor
+## Adding a provider
 
-Implementar `EMFA_Provider` (`embed-forms-anywhere/includes/providers/`) y registrarlo con el filtro `emfa_providers`.
-El formulario debe guardarse como entrada de WordPress y poder renderizarse por su ID.
+Implement `EMFA_Provider` (`embed-forms-anywhere/includes/providers/`) and register it with the `emfa_providers` filter.
+The form must be stored as a WordPress post and be renderable by its ID.
 
-## Distribución
+## Distribution
 
-El plugin está completo en `embed-forms-anywhere/`: todo lo que hay dentro se distribuye.
+The complete plugin lives in `embed-forms-anywhere/`: everything inside it is distributed.
 
-- Local: `make zip` genera `dist/embed-forms-anywhere.zip`.
-- GitHub Actions / GitLab: descargar los artefactos del job `package`.
+- Local: `make zip` generates `dist/embed-forms-anywhere.zip`.
+- GitHub Actions / GitLab: download the artifacts from the `package` job.
 
-## Desarrollo
+## Development
 
-En una instalación propia, enlazar `embed-forms-anywhere/` en `wp-content/plugins/`.
+In a local installation, link `embed-forms-anywhere/` into `wp-content/plugins/`.
 
 ```bash
 npx @wordpress/env start
@@ -39,15 +41,15 @@ composer install
 composer lint
 ```
 
-## Integración con WordPress (`git subtree`)
+## WordPress integration (`git subtree`)
 
-Este repositorio mantiene herramientas de desarrollo, lint y pipelines en la raíz, mientras que el código listo para WordPress vive en `embed-forms-anywhere/`. Como WordPress exige el plugin en el primer nivel de `wp-content/plugins/`, la integración con el blog se hace mediante una rama distribuible (`plugin-dist`) generada con `git subtree split`.
+This repository keeps development tools, linting, and pipelines at the root, while the WordPress-ready code lives in `embed-forms-anywhere/`. Because WordPress requires the plugin at the top level of `wp-content/plugins/`, integration with the site is done through a distributable branch (`plugin-dist`) generated with `git subtree split`.
 
-### Remotos y rama de distribución
-- **Remoto por defecto para el flujo:** `github` (`git@github.com:sir-gon/embed-forms-anywhere.git`). El repositorio también puede tener `gitlab` configurado.
-- **Rama `plugin-dist`:** contiene únicamente el historial/archivos de `embed-forms-anywhere/` en la raíz (sin `--squash` para conservar trazabilidad bidireccional).
+### Remotes and distribution branch
+- **Default remote for the workflow:** `github` (`git@github.com:sir-gon/embed-forms-anywhere.git`). The repository may also have `gitlab` configured.
+- **`plugin-dist` branch:** contains only the history/files of `embed-forms-anywhere/` at the root (no `--squash`, to preserve bidirectional traceability).
 
-### Comandos (`Makefile`)
+### Commands (`Makefile`)
 ```makefile
 PLUGIN_SRC := embed-forms-anywhere
 DIST_BRANCH := plugin-dist
