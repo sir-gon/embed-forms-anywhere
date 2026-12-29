@@ -34,6 +34,25 @@ add_action(
 	}
 );
 
+add_filter(
+	'plugin_action_links_' . plugin_basename( EMFA_FILE ),
+	function ( $links ) {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return $links;
+		}
+
+		$settings_link = sprintf(
+			'<a href="%s">%s</a>',
+			esc_url( admin_url( 'options-general.php?page=emfa' ) ),
+			esc_html__( 'Settings', 'embed-forms-anywhere' )
+		);
+
+		array_unshift( $links, $settings_link );
+
+		return $links;
+	}
+);
+
 /**
  * Builds the one-line snippet for a form.
  *
