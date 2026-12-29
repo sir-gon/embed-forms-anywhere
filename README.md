@@ -27,7 +27,7 @@ El formulario debe guardarse como entrada de WordPress y poder renderizarse por 
 El plugin está completo en `embed-forms-anywhere/`: todo lo que hay dentro se distribuye.
 
 - Local: `make zip` genera `dist/embed-forms-anywhere.zip`.
-- GitLab: descargar los artefactos del job `package`.
+- GitHub Actions / GitLab: descargar los artefactos del job `package`.
 
 ## Desarrollo
 
