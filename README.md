@@ -63,12 +63,3 @@ dist-pull:
 	git fetch $(REMOTE)
 	git subtree merge --prefix=$(PLUGIN_SRC) $(REMOTE)/$(DIST_BRANCH)
 ```
-
-## Pendiente
-
-- [ ] Probar con correo real, antispam (Akismet, reCAPTCHA) y un sitio con Jetpack conectado
-- [ ] Pruebas con PHPUnit
-- [ ] Plugin Check en CI
-- [ ] Opciones de estilo (estilos del tema, CSS adicional)
-- [ ] Archivo `.pot` en `languages/`
-- [ ] Usuario de WordPress.org en `Contributors` (`readme.txt`)
