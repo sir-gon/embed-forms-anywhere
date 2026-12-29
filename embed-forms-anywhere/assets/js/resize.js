@@ -1,5 +1,5 @@
 ( function () {
-	const box = document.getElementById( 'efcf7-embed' );
+	const box = document.getElementById( 'emfa-embed' );
 
 	if ( ! box || window.parent === window ) {
 		return;
@@ -7,6 +7,6 @@
 
 	new ResizeObserver( function () {
 		// Only the height is sent, so any parent origin is acceptable.
-		window.parent.postMessage( { efcf7Height: box.scrollHeight }, '*' );
+		window.parent.postMessage( { emfaHeight: Math.ceil( box.getBoundingClientRect().bottom ) }, '*' );
 	} ).observe( box );
 } )();

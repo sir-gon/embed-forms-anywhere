@@ -2,21 +2,21 @@
 /**
  * Settings access and sanitization.
  *
- * @package EFCF7
+ * @package EmbedFormsAnywhere
  */
 
 defined( 'ABSPATH' ) || exit;
 
-const EFCF7_OPTION = 'efcf7_settings';
+const EMFA_OPTION = 'emfa_settings';
 
 /**
  * Returns the settings of one form, merged with the defaults.
  *
- * @param int $form_id Contact form post ID.
+ * @param int $form_id Form post ID.
  * @return array
  */
-function efcf7_form_settings( $form_id ) {
-	$settings = get_option( EFCF7_OPTION, array() );
+function emfa_form_settings( $form_id ) {
+	$settings = get_option( EMFA_OPTION, array() );
 	$defaults = array(
 		'enabled' => false,
 		'domains' => '',
@@ -31,12 +31,12 @@ function efcf7_form_settings( $form_id ) {
 /**
  * Returns the origins allowed to frame a form. Form domains override the global list.
  *
- * @param int $form_id Contact form post ID.
+ * @param int $form_id Form post ID.
  * @return string[]
  */
-function efcf7_allowed_origins( $form_id ) {
-	$settings = get_option( EFCF7_OPTION, array() );
-	$domains  = efcf7_form_settings( $form_id )['domains'];
+function emfa_allowed_origins( $form_id ) {
+	$settings = get_option( EMFA_OPTION, array() );
+	$domains  = emfa_form_settings( $form_id )['domains'];
 
 	if ( '' === $domains ) {
 		$domains = $settings['domains'] ?? '';
@@ -51,7 +51,7 @@ function efcf7_allowed_origins( $form_id ) {
  * @param string $value Raw textarea value.
  * @return string
  */
-function efcf7_sanitize_origins( $value ) {
+function emfa_sanitize_origins( $value ) {
 	$origins = array();
 
 	foreach ( preg_split( '/[\s,]+/', (string) $value, -1, PREG_SPLIT_NO_EMPTY ) as $line ) {
@@ -77,17 +77,20 @@ function efcf7_sanitize_origins( $value ) {
  * @param mixed $input Submitted value.
  * @return array
  */
-function efcf7_sanitize_settings( $input ) {
-	$input  = is_array( $input ) ? $input : array();
+function emfa_sanitize_settings( $input ) {
+	$input = is_array( $input ) ? $input : array();
+	$saved = get_option( EMFA_OPTION, array() );
+
+	// Forms of a deactivated provider are not submitted; keep their settings.
 	$output = array(
-		'domains' => efcf7_sanitize_origins( $input['domains'] ?? '' ),
-		'forms'   => array(),
+		'domains' => emfa_sanitize_origins( $input['domains'] ?? '' ),
+		'forms'   => $saved['forms'] ?? array(),
 	);
 
 	foreach ( (array) ( $input['forms'] ?? array() ) as $form_id => $form ) {
 		$output['forms'][ absint( $form_id ) ] = array(
 			'enabled' => ! empty( $form['enabled'] ),
-			'domains' => efcf7_sanitize_origins( $form['domains'] ?? '' ),
+			'domains' => emfa_sanitize_origins( $form['domains'] ?? '' ),
 			'height'  => min( 5000, max( 100, absint( $form['height'] ?? 500 ) ) ),
 			'auto'    => ! empty( $form['auto'] ),
 			'title'   => sanitize_text_field( $form['title'] ?? '' ),

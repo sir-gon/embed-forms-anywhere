@@ -7,7 +7,7 @@
 	}
 
 	const url = new URL( site );
-	url.searchParams.set( 'efcf7_form', form );
+	url.searchParams.set( 'emfa_form', form );
 
 	const frame = document.createElement( 'iframe' );
 	frame.src = url.href;
@@ -25,7 +25,7 @@
 			return;
 		}
 
-		const value = Number( event.data && event.data.efcf7Height );
+		const value = Number( event.data && event.data.emfaHeight );
 
 		if ( value > 0 ) {
 			frame.style.height = value + 'px';

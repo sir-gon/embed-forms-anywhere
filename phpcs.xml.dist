@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<ruleset name="EFCF7">
+<ruleset name="EmbedFormsAnywhere">
 	<file>.</file>
 	<exclude-pattern>/vendor/*</exclude-pattern>
 	<arg name="extensions" value="php"/>
@@ -8,14 +8,14 @@
 	<rule ref="WordPress.WP.I18n">
 		<properties>
 			<property name="text_domain" type="array">
-				<element value="embed-forms-for-contact-form-7"/>
+				<element value="embed-forms-anywhere"/>
 			</property>
 		</properties>
 	</rule>
 	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
 		<properties>
 			<property name="prefixes" type="array">
-				<element value="efcf7"/>
+				<element value="emfa"/>
 			</property>
 		</properties>
 	</rule>
